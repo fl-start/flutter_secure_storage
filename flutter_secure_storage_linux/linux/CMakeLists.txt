@@ -6,7 +6,13 @@ project(${PROJECT_NAME} LANGUAGES CXX)
 # not be changed
 set(PLUGIN_NAME "flutter_secure_storage_linux_plugin")
 
-add_definitions(-DAPPLICATION_ID="${APPLICATION_ID}")
+# Names every keyring item, schema and key file this plugin stores. Apps can
+# pin it with SECURE_STORAGE_ID so a later application id change does not
+# strand stored secrets; it defaults to the application id.
+if(NOT DEFINED SECURE_STORAGE_ID OR SECURE_STORAGE_ID STREQUAL "")
+  set(SECURE_STORAGE_ID "${APPLICATION_ID}")
+endif()
+add_definitions(-DAPPLICATION_ID="${SECURE_STORAGE_ID}")
 
 add_library(${PLUGIN_NAME} SHARED
   "flutter_secure_storage_linux_plugin.cc"

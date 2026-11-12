@@ -35,6 +35,11 @@ No keyring required. Data is stored under:
 
 with directory mode `0700` and file mode `0600`.
 
+`<APPLICATION_ID>` here, and in keyring item labels and attributes, is the
+storage id: the app's `APPLICATION_ID` unless its `linux/CMakeLists.txt` sets
+`SECURE_STORAGE_ID` before the plugins are added. Pin it before changing an
+application id, or the app will no longer find what it stored.
+
 ## Usage
 
 Prefer the main [`flutter_secure_storage`](../flutter_secure_storage) package. See [DESKTOP_STORAGE.md](../DESKTOP_STORAGE.md) for the private-key API.
